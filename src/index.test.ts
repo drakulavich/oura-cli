@@ -12,6 +12,7 @@ async function run(...argv: string[]) {
   const proc = Bun.spawn(['bun', 'run', ENTRY, '--db', ':memory:', ...argv], {
     stdout: 'pipe',
     stderr: 'pipe',
+    env: { ...process.env, FORCE_COLOR: undefined },
     cwd: join(import.meta.dir, '..'),
   });
   const [stdout, stderr] = await Promise.all([new Response(proc.stdout).text(), new Response(proc.stderr).text()]);
@@ -352,6 +353,7 @@ async function runWithoutToken(...argv: string[]) {
     OURA_DB_PATH: join(home, 'oura.db'),
   };
   delete env.OURA_TOKEN;
+  delete env.FORCE_COLOR;
   const proc = Bun.spawn(['bun', 'run', ENTRY, ...argv], {
     stdout: 'pipe',
     stderr: 'pipe',

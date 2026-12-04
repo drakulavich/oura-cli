@@ -7,7 +7,7 @@ const ROOT = join(import.meta.dir, '..');
 describe('README and command text match what ships (#152)', () => {
   it('links relatively only to files the package ships, since the installed README resolves them on disk', async () => {
     const readme = await Bun.file(join(ROOT, 'README.md')).text();
-    const pack = Bun.spawnSync(['bun', 'pm', 'pack', '--dry-run', '--ignore-scripts'], { cwd: ROOT });
+    const pack = Bun.spawnSync(['bun', 'pm', 'pack', '--dry-run', '--ignore-scripts'], { cwd: ROOT, env: { ...process.env, FORCE_COLOR: undefined } });
     expect(pack.exitCode).toBe(0);
     const shipped = [...pack.stdout.toString().matchAll(/^packed \S+ (.+)$/gm)].map((m) => m[1]!);
     expect(shipped).toContain('README.md');

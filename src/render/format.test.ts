@@ -251,7 +251,10 @@ describe('formatWeekTable column alignment', () => {
   ];
 
   it('renders the same visible layout with colour on as with colour off', () => {
+    const prev = chalk.level;
+    chalk.level = 0;
     const plain = formatWeekTable(days, 'table');
+    chalk.level = prev;
     let coloured = '';
     withColor(() => {
       coloured = formatWeekTable(days, 'table');
