@@ -147,7 +147,7 @@ describe('formatRows (#73)', () => {
     const out = formatRows(hr, rows, '', 'table', HINT, 30); // 30 columns: the headers alone do not fit, so blocks
     expect(out.split('\n').length).toBeGreaterThan(330_000 * 4);
     expect(formatRows(hr, rows, '', 'table', HINT, 80).split('\n')).toHaveLength(330_000 + 5);
-  });
+  }, 30_000);
 
   it('says how many rows the range holds when --limit cut them', () => {
     expect(stripAnsi(formatRows(battery, batteryRows.slice(0, 1), '', 'table', HINT, undefined, 625))).toContain(

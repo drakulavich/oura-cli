@@ -12,6 +12,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
       id-token: write
@@ -27,11 +28,11 @@ jobs:
 
       - run: bun install --frozen-lockfile
       - run: bun audit --audit-level=high
-      - name: Lint
-        run: bun run lint
-
       - name: Type-check
         run: bun run typecheck
+
+      - name: Lint
+        run: bun run lint
 
       # The reference validator parses the frontmatter with strictyaml, which rejects YAML the
       # in-repo test's Bun.YAML accepts (flow mappings, say). It decides what a generic Agent Skills
@@ -43,14 +44,8 @@ jobs:
       - name: Run tests
         run: |
           mkdir -p test-results
-          bun test --randomize --reporter=junit --reporter-outfile=test-results/junit.xml
+          bun run test --reporter=junit --reporter-outfile=test-results/junit.xml
 
       - name: Convert JUnit to Flakiness Report
         if: ${{ always() && hashFiles('test-results/junit.xml') != '' }}
         run: bunx @flakiness/junit-xml test-results/junit.xml --category bun --flakiness-project Laputa/oura-cli
-
-      - name: npm audit (high+)
-        run: |
-          if command -v npm >/dev/null; then
-            npm audit --audit-level=high --omit=dev || echo "::warning::npm audit found issues"
-          fi
