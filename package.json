@@ -20,7 +20,7 @@
   },
   "scripts": {
     "dev": "bun run src/index.ts",
-    "test": "bun test",
+    "test": "bun test --randomize --parallel",
     "schemas": "bun run scripts/generate-schemas.ts",
     "typecheck": "bun check --no-script",
     "lint": "bun fmt --check && biome ci && knip --include files,exports,types",
@@ -67,7 +67,6 @@
     "@types/node": "^26.0.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "knip": "^6.38.0",
-    "typescript": "^7.0.2"
+    "knip": "^6.38.0"
   }
 }
