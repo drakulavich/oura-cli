@@ -26,6 +26,7 @@ jobs:
           bun-version-file: .bun-version
 
       - run: bun install --frozen-lockfile
+      - run: bun audit --audit-level=high
       - name: Lint
         run: bun run lint
 
@@ -42,7 +43,7 @@ jobs:
       - name: Run tests
         run: |
           mkdir -p test-results
-          bun test --reporter=junit --reporter-outfile=test-results/junit.xml
+          bun test --randomize --reporter=junit --reporter-outfile=test-results/junit.xml
 
       - name: Convert JUnit to Flakiness Report
         if: ${{ always() && hashFiles('test-results/junit.xml') != '' }}

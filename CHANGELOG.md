@@ -6,6 +6,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- CI runs `bun audit --audit-level=high`, installs wait 3 days for a new release (`minimumReleaseAge`), and tests run in random order.
+
 ## [0.10.0] - 2026-10-31
 
 ### Changed
