@@ -54,7 +54,7 @@ export function normalizeArgv(argv: string[]): string[] {
   }
 
   // Hoisted flags stay before `--`; after it mri would read them as positionals.
-  return [bun, script, ...kept, ...hoisted, ...passthrough];
+  return [bun!, script!, ...kept, ...hoisted, ...passthrough];
 }
 
 /**

@@ -137,7 +137,7 @@ describe('db rows (#73)', () => {
       ['t2', '2026-06-14'],
       ['t3', '2026-06-15'],
     ])
-      tag.run(id, day, null, null, null, 'tag_generic_nap', null, null);
+      tag.run(id!, day!, null, null, null, 'tag_generic_nap', null, null);
     db.close();
     try {
       const proc = Bun.spawn(
