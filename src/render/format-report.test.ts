@@ -79,8 +79,8 @@ describe('formatReport — daily table column alignment', () => {
     const rows = out.split('\n').filter((l) => /^\s{2}(Mon|Tue|Wed|Thu|Fri|Sat|Sun)/.test(l));
     expect(rows.length).toBe(2);
     // Both rows should have the same column positions
-    const firstSleepIdx = rows[0].search(/\d/);
-    const secondSleepIdx = rows[1].search(/\d/);
+    const firstSleepIdx = rows[0]!.search(/\d/);
+    const secondSleepIdx = rows[1]!.search(/\d/);
     // dayLabel widths are equal so first digit of "Sleep" column should appear at same index
     expect(firstSleepIdx).toBe(secondSleepIdx);
   });
@@ -243,7 +243,7 @@ describe('formatReport — monthly buckets', () => {
     const header = stripAnsi(formatReport(month, 'table', 'month'))
       .split('\n')
       .find((l) => /^\s{2}Week of/.test(l))!;
-    expect(header.indexOf('Sleep') + 5).toBe(r[0].indexOf('80') + 2);
+    expect(header.indexOf('Sleep') + 5).toBe(r[0]!.indexOf('80') + 2);
   });
 
   it('names the newest bucket in the note', () => {

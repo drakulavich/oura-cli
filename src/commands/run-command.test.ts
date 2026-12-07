@@ -30,7 +30,7 @@ describe('execute', () => {
     const def: DataCommandDef<{}> = { meta: { name: 'x' }, run: () => ({ json: { a: 1 }, text: () => 'table' }) };
     const { io, out } = fakeIo(false);
     await execute(def, baseArgs, io);
-    expect(JSON.parse(out[0])).toEqual({ a: 1 });
+    expect(JSON.parse(out[0]!)).toEqual({ a: 1 });
   });
 
   it('prints text when stdout is a TTY', async () => {
@@ -61,7 +61,7 @@ describe('execute', () => {
     const { io, out, err, exits } = fakeIo(false);
     await execute(def, { ...baseArgs, format: 'yaml' }, io);
     expect(out).toEqual([]);
-    expect(JSON.parse(err[0]).error.code).toBe('BAD_ARGS');
+    expect(JSON.parse(err[0]!).error.code).toBe('BAD_ARGS');
     expect(exits).toEqual([1]);
   });
 
@@ -76,7 +76,7 @@ describe('execute', () => {
     const { io, err } = fakeIo(true);
     await execute(def, baseArgs, io);
     expect(err[0]).toContain('error: nope');
-    expect(() => JSON.parse(err[0])).toThrow();
+    expect(() => JSON.parse(err[0]!)).toThrow();
   });
 
   it('opens a schema-ready database when needs.db is set and closes it afterwards', async () => {
@@ -92,7 +92,7 @@ describe('execute', () => {
     };
     const { io, out } = fakeIo();
     await execute(def, baseArgs, io);
-    expect(JSON.parse(out[0])).toEqual({ n: 0 });
+    expect(JSON.parse(out[0]!)).toEqual({ n: 0 });
     expect(() => captured!.query('SELECT 1').get()).toThrow(); // closed handles reject new statements
   });
 
@@ -128,7 +128,7 @@ describe('execute', () => {
       },
     };
     await execute(def, baseArgs, io);
-    expect(JSON.parse(err[0])).toEqual({ error: { code: 'DB_ERROR', message: 'boom' } });
+    expect(JSON.parse(err[0]!)).toEqual({ error: { code: 'DB_ERROR', message: 'boom' } });
     expect(exits).toEqual([4]);
     expect(dbClosedAtExit).toEqual([true]);
   });
@@ -179,7 +179,7 @@ describe('execute', () => {
       };
       const { io, out } = fakeIo(false);
       await execute(def, { ...baseArgs, tz: 'Pacific/Kiritimati' }, io);
-      expect(JSON.parse(out[0])).toBe('2026-06-16');
+      expect(JSON.parse(out[0]!)).toBe('2026-06-16');
     } finally {
       setSystemTime();
     }
@@ -200,7 +200,7 @@ describe('execute', () => {
     };
     const { io, err, exits } = fakeIo(false);
     await execute(def, baseArgs, io);
-    const env = JSON.parse(err[0]).error;
+    const env = JSON.parse(err[0]!).error;
     expect(env.code).toBe('DB_ERROR');
     expect(env.message).toContain('no_such_table');
     expect(exits).toEqual([4]);
@@ -217,7 +217,7 @@ describe('execute', () => {
       };
       const { io, err, exits } = fakeIo(false);
       await execute(def, { ...baseArgs, db: path }, io);
-      expect(JSON.parse(err[0]).error.code).toBe('DB_ERROR');
+      expect(JSON.parse(err[0]!).error.code).toBe('DB_ERROR');
       expect(exits).toEqual([4]);
     } finally {
       await Bun.file(path).delete();
@@ -252,7 +252,7 @@ describe('execute', () => {
       const { io, out, err, exits } = fakeIo(false);
       await execute(def, { ...baseArgs, dayz: '7' } as any, io);
       expect(out).toEqual([]);
-      const e = JSON.parse(err[0]).error;
+      const e = JSON.parse(err[0]!).error;
       expect(e.code).toBe('BAD_ARGS');
       expect(e.message).toContain('--dayz');
       expect(exits).toEqual([1]);
@@ -261,7 +261,7 @@ describe('execute', () => {
     it('spells a single-character key the way it was typed (-5) and explains short flags', async () => {
       const { io, err } = fakeIo(false);
       await execute(def, { ...baseArgs, '5': true } as any, io);
-      const e = JSON.parse(err[0]).error;
+      const e = JSON.parse(err[0]!).error;
       expect(e.message).toContain('-5');
       expect(e.hint).toContain('"--"');
     });
@@ -269,7 +269,7 @@ describe('execute', () => {
     it('rejects positionals beyond the declared ones', async () => {
       const { io, err, exits } = fakeIo(false);
       await execute(def, { ...baseArgs, _: ['a', 'b'], name: 'a' } as any, io);
-      expect(JSON.parse(err[0]).error.message).toContain('Unexpected argument: b');
+      expect(JSON.parse(err[0]!).error.message).toContain('Unexpected argument: b');
       expect(exits).toEqual([1]);
     });
 
@@ -277,7 +277,7 @@ describe('execute', () => {
       const { io, out, exits } = fakeIo(false);
       // The three keys are exactly what citty produces for `--no-color`.
       await execute(def, { ...baseArgs, day: '2026-01-01', _: ['a'], name: 'a', 'no-color': false, noColor: false, color: false } as any, io);
-      expect(JSON.parse(out[0])).toBe('ran');
+      expect(JSON.parse(out[0]!)).toBe('ran');
       expect(exits).toEqual([]);
     });
   });
@@ -294,7 +294,7 @@ describe('execute', () => {
     const { io, err, exits } = fakeIo(false);
     await execute(def, { ...baseArgs, tz: 'Not/AZone' }, io);
     expect(ran).toBe(false);
-    expect(JSON.parse(err[0]).error.code).toBe('BAD_ARGS');
+    expect(JSON.parse(err[0]!).error.code).toBe('BAD_ARGS');
     expect(exits).toEqual([1]);
   });
 
@@ -302,7 +302,7 @@ describe('execute', () => {
     const def: DataCommandDef<{}> = { meta: { name: 'x' }, run: () => ({ json: 1, text: () => '1' }) };
     const { io, err, exits } = fakeIo(false);
     await execute(def, { ...baseArgs, format: 'yaml' }, io);
-    expect(JSON.parse(err[0]).error.code).toBe('BAD_ARGS');
+    expect(JSON.parse(err[0]!).error.code).toBe('BAD_ARGS');
     expect(exits).toEqual([1]);
   });
 
@@ -319,7 +319,7 @@ describe('execute', () => {
       const { io, out, err, exits } = fakeIo(false);
       await execute(def, { ...baseArgs, token: undefined }, io);
       expect(out).toEqual([]);
-      expect(JSON.parse(err[0]).error.code).toBe('TOKEN_MISSING');
+      expect(JSON.parse(err[0]!).error.code).toBe('TOKEN_MISSING');
       expect(exits).toEqual([2]);
     } finally {
       for (const [k, v] of Object.entries(saved)) {

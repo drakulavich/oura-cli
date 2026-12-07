@@ -8,6 +8,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 - CI runs `bun audit --audit-level=high`, installs wait 3 days for a new release (`minimumReleaseAge`), and tests run in random order and in parallel. Bun 1.4.5; the `typescript` devDependency is gone (`bun check` has its own).
+- `tsconfig.json` turns on `noUncheckedIndexedAccess`: an array index is `T | undefined` until the code proves the element exists.
 
 ## [0.10.0] - 2026-10-31
 

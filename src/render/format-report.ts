@@ -62,7 +62,7 @@ function bucketDaysIntoWeeks(days: ReportData['days']): WeekBucket[] {
   // 9,315 steps beside weeks of 60,000-plus read as activity collapsing (#84).
   for (let end = days.length; end > 0; end -= 7) {
     const chunk = days.slice(Math.max(0, end - 7), end);
-    const weekOf = chunk[0].day;
+    const weekOf = chunk[0]!.day;
 
     const sleepVals = chunk.map((d) => d.sleep).filter((v): v is number => v !== null);
     const readinessVals = chunk.map((d) => d.readiness).filter((v): v is number => v !== null);
