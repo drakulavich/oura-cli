@@ -5,8 +5,8 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.3.3'
-        - 'drakulavich/bite-the-diff@v1.1.0'
+        - 'astral-sh/setup-uv@v10.4.0'
+        - 'drakulavich/bite-the-diff@v1.2.1'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
@@ -23,14 +23,14 @@ dependencies:
         commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
         owner_id: 44036562
         repo_id: 189476904
-    'astral-sh/setup-uv@v10.3.3':
-        ref: 'v10.3.3'
-        commit: 'sha1-68559e99cc807c1eb7e9238fd43a15bba460eec2'
+    'astral-sh/setup-uv@v10.4.0':
+        ref: 'v10.4.0'
+        commit: 'sha1-1db35dd8eee11c5894872e0b383ae6c406cf738d'
         owner_id: 115962839
         repo_id: 846733598
-    'drakulavich/bite-the-diff@v1.1.0':
-        ref: 'v1.1.0'
-        commit: 'sha1-eb80a2ef0b21424dc0bd54dd4093c68f2199894b'
+    'drakulavich/bite-the-diff@v1.2.1':
+        ref: 'v1.2.1'
+        commit: 'sha1-a6872075c2cdafddc5fe43a8e6b232ba6eea13e8'
         owner_id: 129260
         repo_id: 1448341469
     'oven-sh/setup-bun@v2.2.0':
