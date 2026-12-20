@@ -17,7 +17,7 @@ function mockFetch(response: { status: number; body: string }) {
 function captureRequestHeaders(): Promise<Headers> {
   return new Promise((resolve) => {
     globalThis.fetch = (async (_url: unknown, init: RequestInit) => {
-      resolve(new Headers(init.headers as HeadersInit));
+      resolve(new Headers(init.headers));
       return new Response('{"data":[]}', { status: 200 });
     }) as unknown as typeof globalThis.fetch;
   });

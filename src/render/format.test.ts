@@ -624,7 +624,7 @@ describe('rules and whitespace in the text views (#61)', () => {
           .split('\n')
           .filter((l) => /[─═]/.test(l));
         expect(rules.length, name).toBeGreaterThan(0);
-        for (const r of rules) expect(r, name).toMatch(/^  [─═]+$/);
+        for (const r of rules) expect(r, name).toMatch(/^ {2}[─═]+$/);
       }
     });
   });
@@ -669,8 +669,8 @@ describe('rules and whitespace in the text views (#61)', () => {
       }),
     ]) {
       const lines = stripAnsi(out).split('\n');
-      const rules = lines.filter((l) => /^  [─═]+$/.test(l));
-      const widest = Math.max(...lines.filter((l) => !/^  [─═]+$/.test(l)).map((l) => l.length));
+      const rules = lines.filter((l) => /^ {2}[─═]+$/.test(l));
+      const widest = Math.max(...lines.filter((l) => !/^ {2}[─═]+$/.test(l)).map((l) => l.length));
       expect(rules.length).toBeGreaterThan(0);
       for (const r of rules) expect(r.length).toBe(widest);
     }

@@ -90,7 +90,7 @@ if (isVersionRequest(rawArgs)) {
   console.log(VERSION);
 } else if (wantsHelp) {
   // citty renders usage itself.
-  runMain(main, { rawArgs: bareParent ? [...rawArgs, '--help'] : rawArgs, showUsage });
+  void runMain(main, { rawArgs: bareParent ? [...rawArgs, '--help'] : rawArgs, showUsage });
 } else {
   // Everything else: errors citty raises before a command runs (unknown command, missing
   // positional) get the same envelope and exit code as errors raised inside a command,

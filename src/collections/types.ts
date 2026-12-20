@@ -61,7 +61,7 @@ export interface Collection<Row> {
 }
 
 // Erases the row type at the registry boundary; each descriptor is typed via defineCollection<Row>.
-export type AnyCollection = Collection<any>;
+export type AnyCollection = Collection<never>;
 
 export function defineCollection<Row>(c: Collection<Row>): Collection<Row> {
   return c;

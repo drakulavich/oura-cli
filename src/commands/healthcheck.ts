@@ -1,6 +1,5 @@
 import { defineCommand } from 'citty';
 import { openDatabase, ensureSchema } from '../db/open.js';
-import type { ArgsDef } from 'citty';
 import { commonArgs } from './common.js';
 import { assertKnownArgs } from './run-command.js';
 import { refuseTable } from '../lib/format-resolve.js';
@@ -10,7 +9,7 @@ export function healthcheckCommand(version: string) {
     meta: { name: 'healthcheck', description: 'JSON liveness probe: one query to the database.' },
     args: { ...commonArgs },
     run({ args }) {
-      assertKnownArgs(commonArgs as ArgsDef, args as Record<string, unknown>);
+      assertKnownArgs(commonArgs, args);
       refuseTable(args.format);
       const start = Date.now();
       let ok = true;

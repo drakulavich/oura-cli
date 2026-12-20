@@ -1,5 +1,4 @@
 import { defineCommand } from 'citty';
-import type { ArgsDef } from 'citty';
 import { CLI_DESCRIPTION, commonArgs } from './common.js';
 import { assertKnownArgs } from './run-command.js';
 import { refuseTable } from '../lib/format-resolve.js';
@@ -62,7 +61,7 @@ export function manifestCommand(version: string, getCommands: () => SubCommandsD
     meta: { name: 'manifest', description: 'Print an openclaw-tool-registry manifest as JSON.' },
     args: { ...commonArgs },
     run({ args }) {
-      assertKnownArgs(commonArgs as ArgsDef, args as Record<string, unknown>);
+      assertKnownArgs(commonArgs, args);
       refuseTable(args.format);
       console.log(JSON.stringify(buildOpenclawManifest(version, getCommands()), null, 2));
     },

@@ -345,7 +345,7 @@ describe('a response that looks truncated', () => {
       return { result, rows };
     });
 
-    expect(outcomes[0]).toEqual(outcomes[1]!);
+    expect(outcomes[0]).toEqual(outcomes[1]);
     expect(outcomes[0]!.result).toEqual({ added: 0, removed: 0, refused: 13, bypassed: 0 });
     expect(outcomes[0]!.rows).toBe(20);
   });

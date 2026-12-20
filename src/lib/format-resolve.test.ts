@@ -15,7 +15,7 @@ describe('resolveFormat', () => {
     it('throws CliError when the value is not a recognised format, with the valid values as the hint (#121)', () => {
       let err: unknown;
       try {
-        resolveFormat({ explicit: 'yaml' as any, isTty: true });
+        resolveFormat({ explicit: 'yaml', isTty: true });
       } catch (e) {
         err = e;
       }

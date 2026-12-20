@@ -19,7 +19,7 @@ interface ManifestSubcommand {
   args: ManifestArg[];
 }
 
-export interface ManifestCommand {
+interface ManifestCommand {
   name: string;
   description: string;
   args: ManifestArg[];
@@ -151,7 +151,7 @@ export function describeCommand(version: string, getCommands: () => SubCommandsD
     meta: { name: 'describe', description: 'Machine-readable manifest of commands and outputs.' },
     args: { ...commonArgs },
     run({ args }) {
-      assertKnownArgs(commonArgs as ArgsDef, args as Record<string, unknown>);
+      assertKnownArgs(commonArgs, args);
       refuseTable(args.format);
       console.log(JSON.stringify(buildManifest(version, getCommands()), null, 2));
     },

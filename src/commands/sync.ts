@@ -42,9 +42,9 @@ export const PRUNE_ALL = 'all';
  * leaves no positional at all — `db` is simply undefined, the default cache would be opened, and
  * this is the only thing that stops it.
  */
-export function resolvePruneScope(value: unknown): SyncOptions['prune'] {
+export function resolvePruneScope(value: string | boolean | undefined): SyncOptions['prune'] {
   if (value === undefined || value === false) return undefined;
-  const raw = value === true ? '' : String(value);
+  const raw = value === true ? '' : value;
   const wanted = raw
     .split(',')
     .map((s) => s.trim())
@@ -101,11 +101,11 @@ export const syncDef: DataCommandDef<typeof syncArgs> = {
   args: syncArgs,
   needs: { db: true, client: true },
   validate: (ctx, args) => {
-    resolveWindow({ from: args.from as string | undefined, to: args.to as string | undefined }, ctx.today);
+    resolveWindow({ from: args.from, to: args.to }, ctx.today);
     resolvePruneScope(args.prune);
   },
   run: (ctx, args) =>
-    runSync(ctx, resolveWindow({ from: args.from as string | undefined, to: args.to as string | undefined }, ctx.today), {
+    runSync(ctx, resolveWindow({ from: args.from, to: args.to }, ctx.today), {
       prune: resolvePruneScope(args.prune),
     }),
 };

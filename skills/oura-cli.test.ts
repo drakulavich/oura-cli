@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'bun:test';
 import { basename, dirname, join } from 'node:path';
-import { buildManifest, type ManifestArg, type ManifestCommand } from '../src/commands/describe.js';
+import { buildManifest, type ManifestArg } from '../src/commands/describe.js';
 import { buildRegistry } from '../src/commands/registry.js';
 import { names } from '../src/collections/index.js';
 import { ERROR_CODES } from '../src/lib/errors.js';
@@ -30,8 +30,8 @@ function check(line: string): string | null {
   if (!cmd) return `unknown command "${tokens[0]}"`;
   let scope: { name: string; args: ManifestArg[] } = cmd;
   let rest = tokens.slice(1);
-  if ((cmd as ManifestCommand).subcommands) {
-    const sub = (cmd as ManifestCommand).subcommands!.find((s) => s.name === rest[0]);
+  if (cmd.subcommands) {
+    const sub = cmd.subcommands.find((s) => s.name === rest[0]);
     if (!sub) return `unknown subcommand "${cmd.name} ${rest[0]}"`;
     scope = { name: `${cmd.name} ${sub.name}`, args: sub.args };
     rest = rest.slice(1);

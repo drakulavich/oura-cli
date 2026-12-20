@@ -250,7 +250,7 @@ describe('execute', () => {
 
     it('rejects an unknown flag with BAD_ARGS instead of silently using defaults', async () => {
       const { io, out, err, exits } = fakeIo(false);
-      await execute(def, { ...baseArgs, dayz: '7' } as any, io);
+      await execute(def, { ...baseArgs, dayz: '7' }, io);
       expect(out).toEqual([]);
       const e = JSON.parse(err[0]!).error;
       expect(e.code).toBe('BAD_ARGS');
@@ -260,7 +260,7 @@ describe('execute', () => {
 
     it('spells a single-character key the way it was typed (-5) and explains short flags', async () => {
       const { io, err } = fakeIo(false);
-      await execute(def, { ...baseArgs, '5': true } as any, io);
+      await execute(def, { ...baseArgs, '5': true }, io);
       const e = JSON.parse(err[0]!).error;
       expect(e.message).toContain('-5');
       expect(e.hint).toContain('"--"');
@@ -268,7 +268,7 @@ describe('execute', () => {
 
     it('rejects positionals beyond the declared ones', async () => {
       const { io, err, exits } = fakeIo(false);
-      await execute(def, { ...baseArgs, _: ['a', 'b'], name: 'a' } as any, io);
+      await execute(def, { ...baseArgs, _: ['a', 'b'], name: 'a' }, io);
       expect(JSON.parse(err[0]!).error.message).toContain('Unexpected argument: b');
       expect(exits).toEqual([1]);
     });
@@ -276,7 +276,7 @@ describe('execute', () => {
     it('accepts declared flags, their camelCase twins, the no- negation and the declared positional', async () => {
       const { io, out, exits } = fakeIo(false);
       // The three keys are exactly what citty produces for `--no-color`.
-      await execute(def, { ...baseArgs, day: '2026-01-01', _: ['a'], name: 'a', 'no-color': false, noColor: false, color: false } as any, io);
+      await execute(def, { ...baseArgs, day: '2026-01-01', _: ['a'], name: 'a', 'no-color': false, noColor: false, color: false }, io);
       expect(JSON.parse(out[0]!)).toBe('ran');
       expect(exits).toEqual([]);
     });

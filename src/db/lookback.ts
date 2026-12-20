@@ -1,5 +1,5 @@
 import type { Database } from './open.js';
-import type { AnyCollection, Piece } from '../collections/index.js';
+import type { AnyCollection, Piece, SqlValue } from '../collections/index.js';
 import { shiftDay } from '../lib/time.js';
 
 /**
@@ -47,7 +47,7 @@ function uploadedSince(db: Database, c: AnyCollection, tail: readonly Piece[]): 
   const watermark = stored === null ? -Infinity : Date.parse(stored);
   return tail.some((piece) =>
     piece.rows.some((r) => {
-      const t = Date.parse(String((r as Record<string, unknown>)[field] ?? ''));
+      const t = Date.parse(String((r as Record<string, SqlValue>)[field] ?? ''));
       return t > watermark; // NaN compares false: a sample with no usable instant proves nothing
     }),
   );

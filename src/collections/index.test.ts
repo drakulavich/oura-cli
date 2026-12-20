@@ -181,7 +181,7 @@ describe('hasIdentity', () => {
     expect(hasIdentity(hr, { bpm: 70, source: 'awake' })).toBe(false);
     expect(hasIdentity(hr, { timestamp: '2026-06-15T10:00:00+00:00', bpm: 70, source: null })).toBe(false); // half the unique index
     expect(hasIdentity(hr, null)).toBe(false);
-    expect(() => rowValues(hr, { timestamp: null, bpm: 70, source: 'awake' } as never)).toThrow(TypeError); // what it guards
+    expect(() => rowValues(hr, { timestamp: null, bpm: 70, source: 'awake' })).toThrow(TypeError); // what it guards
   });
   it('judges by the columns the table keys on, not by the manifest identity', () => {
     // The daily summaries are keyed by their UNIQUE `day`; `id` is a primary key SQLite lets be NULL.
