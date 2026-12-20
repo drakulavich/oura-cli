@@ -1,5 +1,4 @@
 import { defineCommand } from 'citty';
-import type { ArgsDef } from 'citty';
 import { writeFileSync, chmodSync, mkdirSync } from 'fs';
 import { resolve, dirname, join } from 'path';
 import { homedir } from 'os';
@@ -88,7 +87,7 @@ export const loginCommand = defineCommand({
   },
   async run({ args }) {
     try {
-      assertKnownArgs({ ...commonArgs, token: {}, path: {} } as unknown as ArgsDef, args as Record<string, unknown>);
+      assertKnownArgs({ ...commonArgs, token: {}, path: {} }, args);
       if (args['no-color'] || process.env.NO_COLOR) {
         const { default: chk } = await import('chalk');
         chk.level = 0;

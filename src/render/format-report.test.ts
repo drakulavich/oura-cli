@@ -39,8 +39,6 @@ describe('formatReport — daily table column alignment', () => {
     // Find the header line. Its columns define the canonical positions.
     const header = out.split('\n').find((l) => /^\s{2}Day\s/.test(l))!;
     const sleepHeaderEnd = header.indexOf('Sleep') + 'Sleep'.length;
-    const readyHeaderEnd = header.indexOf('Ready') + 'Ready'.length;
-    const activeHeaderEnd = header.indexOf('Active') + 'Active'.length;
 
     for (const row of dataRows) {
       // each row's Sleep / Ready / Active digits should end roughly at the header end position

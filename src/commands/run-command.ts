@@ -114,21 +114,21 @@ export async function execute<A extends ArgsDef>(def: DataCommandDef<A>, args: P
   if (args['no-color'] === true || (args as { color?: unknown }).color === false || process.env.NO_COLOR) chalk.level = 0;
   let db: Database | undefined;
   let format: OutputFormat = io.isTty ? 'table' : 'json';
-  let exitCode = 0;
+  let exitCode: number;
   try {
     // Resolve --format for every command so an unknown value is always rejected, and so
     // errors from jsonOnly commands are still rendered for the terminal the user is on.
-    format = resolveFormat({ explicit: args.format as string | undefined, isTty: io.isTty });
-    assertKnownArgs({ ...commonArgs, ...(def.args ?? {}) } as ArgsDef, args as Record<string, unknown>);
-    if (def.jsonOnly) refuseTable(args.format as string | undefined);
+    format = resolveFormat({ explicit: args.format, isTty: io.isTty });
+    assertKnownArgs({ ...commonArgs, ...(def.args ?? {}) }, args);
+    if (def.jsonOnly) refuseTable(args.format);
     const outputFormat: OutputFormat = def.jsonOnly ? 'json' : format;
-    const tzFlag = args.tz as string | undefined;
+    const tzFlag = args.tz;
     const tz = assertTimezone(tzFlag !== undefined ? requireValue(tzFlag, '--tz', 'OURA_TZ or the system timezone') : resolveDefaultTimezone());
-    if (args.token !== undefined) requireValue(args.token as string, '--token', 'the token file');
+    if (args.token !== undefined) requireValue(args.token, '--token', 'the token file');
     const ctx: Ctx = { format: outputFormat, tz, today: today(tz), ...(io.progress ? { progress: io.progress } : {}) };
     def.validate?.(ctx, args);
     if (def.needs?.db) {
-      db = openDatabase(args.db as string | undefined);
+      db = openDatabase(args.db);
       ensureSchema(db);
       ctx.db = db;
     }
@@ -137,7 +137,7 @@ export async function execute<A extends ArgsDef>(def: DataCommandDef<A>, args: P
     const progress = def.needs?.client && io.progress ? pageProgress(io.progress, 'syncing', collectionOf) : undefined;
     if (def.needs?.client) {
       ctx.client = new OuraClient({
-        ...(args.token ? { token: args.token as string } : {}),
+        ...(args.token ? { token: args.token } : {}),
         ...(progress ? { onPage: progress.onPage, onRetry: progress.onRetry } : {}),
       });
     }
@@ -163,9 +163,9 @@ export async function execute<A extends ArgsDef>(def: DataCommandDef<A>, args: P
 }
 
 export function dataCommand<A extends ArgsDef>(def: DataCommandDef<A>): CommandDef<A & CommonArgsDef> {
-  return defineCommand({
+  return defineCommand<A & CommonArgsDef>({
     meta: def.meta,
     args: { ...commonArgs, ...(def.args ?? {}) } as A & CommonArgsDef,
-    run: ({ args }) => execute(def, args as ParsedArgs<A & CommonArgsDef>, processIo),
-  }) as CommandDef<A & CommonArgsDef>;
+    run: ({ args }) => execute(def, args, processIo),
+  });
 }

@@ -95,7 +95,7 @@ describe('formatRows (#73)', () => {
     const wide = withColor(() => formatRows(battery, batteryRows, '', 'table', HINT, 60));
     const lines = stripAnsi(wide).split('\n');
     for (const l of lines.slice(2)) expect(l.length, l).toBeLessThanOrEqual(60);
-    expect(lines[5]).toMatch(/^  2026-09-01T0[^ ]*…\s+100/); // the timestamp column gave way, the numbers did not
+    expect(lines[5]).toMatch(/^ {2}2026-09-01T0[^ ]*…\s+100/); // the timestamp column gave way, the numbers did not
     expect(lines[2]).toBe(`  ${'─'.repeat(58)}`);
     expect(MIN_CELL).toBe(8);
   });

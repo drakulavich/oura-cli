@@ -7,7 +7,7 @@ import { CliError, exitCodeFor } from '../lib/errors.js';
 import { localDateToUtcRange, nowUtc, shiftDay } from '../lib/time.js';
 import { formatDoctorTable } from '../render/doctor-table.js';
 import { dataCommand, type Ctx, type Output } from './run-command.js';
-import type { CheckStatus, DoctorCheck, DoctorResult, DoctorDeps } from '../render/doctor-types.js';
+import type { DoctorCheck, DoctorResult, DoctorDeps } from '../render/doctor-types.js';
 
 export type { DoctorCheck, DoctorResult, DoctorDeps } from '../render/doctor-types.js';
 
@@ -254,8 +254,8 @@ export const doctorCommand = dataCommand({
   args: { offline: { type: 'boolean', default: false, description: 'Skip the live Oura API token check' } },
   run: (ctx, args) =>
     runDoctor(ctx, {
-      db: args.db as string | undefined,
-      token: args.token as string | undefined,
+      db: args.db,
+      token: args.token,
       offline: args.offline === true,
     }),
 });

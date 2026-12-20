@@ -58,10 +58,10 @@ export const fetchCommand = dataCommand({
     const c = byName(args.collection);
     if (!c) throw new CliError('BAD_ARGS', `Unknown collection "${args.collection}".`, `Valid collections: ${names().join(', ')}`);
     const opts = {
-      day: args.day as string | undefined,
-      from: args.from as string | undefined,
-      to: args.to as string | undefined,
-      days: args.days as string | undefined,
+      day: args.day,
+      from: args.from,
+      to: args.to,
+      days: args.days,
     };
     assertRangeAllowed(c, opts);
     const { start, end } = resolveRange({ ...opts, today: ctx.today });
@@ -69,7 +69,7 @@ export const fetchCommand = dataCommand({
     // stderr carries the error envelope (#45).
     const progress = ctx.progress ? pageProgress(ctx.progress, 'fetching', collectionOf) : undefined;
     const client = new OuraClient({
-      ...(args.token ? { token: args.token as string } : {}),
+      ...(args.token ? { token: args.token } : {}),
       ...(progress ? { onPage: progress.onPage, onRetry: progress.onRetry } : {}),
     });
     try {

@@ -116,7 +116,7 @@ export function planWindow(db: Database, c: AnyCollection, pieces: readonly Piec
   const scopePick = pickOf(scopeName);
   if (scopePick === undefined || identityPicks.some((p) => p === undefined)) return emptyPlan();
 
-  const keyFor = (row: unknown) => keyOf(identityPicks.map((pick) => pick!(row)));
+  const keyFor = (row: unknown) => keyOf(identityPicks.map((pick) => pick!(row as never)));
   // Every row the API returned anywhere in this range. Union rather than per piece: a row is not
   // stale because the piece whose scope it falls in happens not to be the piece that returned it.
   const wanted = new Set(pieces.flatMap((p) => p.rows).map(keyFor));
@@ -134,7 +134,7 @@ export function planWindow(db: Database, c: AnyCollection, pieces: readonly Piec
     // 59 of 60 stored samples look stale (#111).
     const inRequested = requestedRange(c, piece.query);
     const scopeValues = piece.rows
-      .map((row) => scopePick(row))
+      .map((row) => scopePick(row as never))
       .filter((v) => v !== null && v !== undefined)
       .map(String)
       .filter(inRequested);

@@ -100,7 +100,7 @@ export function formatRows(
   const natural = names.map((_, i) =>
     widest(
       texts.map((row) => visibleWidth(row[i]!)),
-      headers[i]!,
+      headers[i],
     ),
   );
   const gaps = GAP * (names.length - 1);

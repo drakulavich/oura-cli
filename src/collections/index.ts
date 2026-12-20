@@ -1,4 +1,4 @@
-import type { AnyCollection, Collection, SqlValue } from './types.js';
+import type { AnyCollection, SqlValue } from './types.js';
 import type { OuraClient } from '../api/client.js';
 import { localDateToUtcRange, shiftDay } from '../lib/time.js';
 import { sleep } from './sleep.js';
@@ -19,7 +19,7 @@ import { tags } from './tags.js';
 import { ring } from './ring.js';
 import { battery } from './battery.js';
 
-export type { AnyCollection, Collection, SqlValue } from './types.js';
+export type { AnyCollection, SqlValue } from './types.js';
 
 /** Order is the sync order and the order tables appear in `db stats`. */
 export const COLLECTIONS: readonly AnyCollection[] = [
@@ -63,8 +63,8 @@ export function insertSql(c: AnyCollection): string {
   return `${verb} INTO ${c.table} (${cols}) VALUES (${marks})`;
 }
 
-export function rowValues<Row>(c: Collection<Row>, row: Row): SqlValue[] {
-  return c.columns.map((col) => col.pick(row));
+export function rowValues(c: AnyCollection, row: unknown): SqlValue[] {
+  return c.columns.map((col) => col.pick(row as never));
 }
 
 /**
@@ -98,7 +98,7 @@ export function hasIdentity(c: AnyCollection, row: unknown): boolean {
   if (row == null || typeof row !== 'object') return false;
   return identityColumns(c).every((name) => {
     const col = c.columns.find((k) => k.name === name);
-    const v = col?.pick(row);
+    const v = col?.pick(row as never);
     return col?.type === 'TEXT' ? typeof v === 'string' && v !== '' : typeof v === 'number' && Number.isFinite(v);
   });
 }
