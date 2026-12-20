@@ -4,3 +4,102 @@ singleQuote = true
 
 [install]
 minimumReleaseAge = 259200
+
+[lint]
+typeAware = true
+maxWarnings = 0
+
+[lint.rules]
+"import/no-cycle" = "error"
+"no-empty" = ["error", { allowEmptyCatch = true }]
+"no-control-regex" = "off"
+# bun-types gives expect().rejects matchers no Promise type, yet they need the await.
+"@typescript-eslint/await-thenable" = "off"
+"@typescript-eslint/require-await" = "off"
+
+[[lint.overrides]]
+files = ["src/**/*.test.ts", "scripts/**/*.test.ts", "skills/**/*.test.ts"]
+
+[lint.overrides.rules]
+"@typescript-eslint/no-empty-object-type" = "off"
+"@typescript-eslint/no-explicit-any" = "off"
+"@typescript-eslint/no-unsafe-argument" = "off"
+"@typescript-eslint/no-unsafe-assignment" = "off"
+"@typescript-eslint/no-unsafe-call" = "off"
+"@typescript-eslint/no-unsafe-member-access" = "off"
+"@typescript-eslint/no-unsafe-return" = "off"
+
+[[lint.overrides]]
+files = ["src/lib/**"]
+
+[lint.overrides.rules]
+"no-restricted-imports" = [
+  "error",
+  { patterns = [
+    { group = ["../api/*", "../collections/*", "../db/*", "../render/*", "../commands/*"], message = "src/lib may import only from lib: layers depend only downward (lib → api → collections → db → render → commands → index)." },
+  ] },
+]
+"no-restricted-syntax" = [
+  "error",
+  { selector = 'ImportExpression[source.value=/^\.\.\/(api|collections|db|render|commands)\//]', message = "import() follows the same layer rule as import." },
+]
+
+[[lint.overrides]]
+files = ["src/api/**"]
+
+[lint.overrides.rules]
+"no-restricted-imports" = [
+  "error",
+  { patterns = [
+    { group = ["../collections/*", "../db/*", "../render/*", "../commands/*"], message = "src/api may import only from lib, api: layers depend only downward (lib → api → collections → db → render → commands → index)." },
+  ] },
+]
+"no-restricted-syntax" = [
+  "error",
+  { selector = 'ImportExpression[source.value=/^\.\.\/(collections|db|render|commands)\//]', message = "import() follows the same layer rule as import." },
+]
+
+[[lint.overrides]]
+files = ["src/collections/**"]
+
+[lint.overrides.rules]
+"no-restricted-imports" = [
+  "error",
+  { patterns = [
+    { group = ["../db/*", "../render/*", "../commands/*"], message = "src/collections may import only from lib, api, collections: layers depend only downward (lib → api → collections → db → render → commands → index)." },
+  ] },
+]
+"no-restricted-syntax" = [
+  "error",
+  { selector = 'ImportExpression[source.value=/^\.\.\/(db|render|commands)\//]', message = "import() follows the same layer rule as import." },
+]
+
+[[lint.overrides]]
+files = ["src/db/**"]
+
+[lint.overrides.rules]
+"no-restricted-imports" = [
+  "error",
+  { patterns = [
+    { group = ["../render/*", "../commands/*"], message = "src/db may import only from lib, api, collections, db: layers depend only downward (lib → api → collections → db → render → commands → index)." },
+  ] },
+]
+"no-restricted-syntax" = [
+  "error",
+  { selector = 'ImportExpression[source.value=/^\.\.\/(render|commands)\//]', message = "import() follows the same layer rule as import." },
+]
+
+[[lint.overrides]]
+files = ["src/render/**"]
+
+[lint.overrides.rules]
+"no-restricted-imports" = [
+  "error",
+  { patterns = [
+    { group = ["../commands/*"], message = "src/render may import only from lib, api, collections, db, render: layers depend only downward (lib → api → collections → db → render → commands → index)." },
+  ] },
+]
+"no-restricted-syntax" = [
+  "error",
+  { selector = 'ImportExpression[source.value=/^\.\.\/commands\//]', message = "import() follows the same layer rule as import." },
+]
